@@ -301,6 +301,95 @@ footer .bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);co
  .fcta .t{font-size:32px}.fcta .acts{flex-wrap:wrap}
  footer .cols{grid-template-columns:1fr 1fr}
 }
+
+/* ===== Брендбук VOLYO v1.0: токены и компоненты (поверх всего выше) ===== */
+:root{--vo-bg:#0A0A0F;--vo-ink:#F4F1EC;--vo-muted:#8E8A98;--vo-dim:#56566A;
+--vo-glass-bg:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(16,16,22,.32);--vo-glass-border:rgba(255,255,255,.10);--vo-glass-hi:inset 0 1px 0 rgba(255,255,255,.12);
+--vo-accent-border:rgba(155,111,232,.50);--vo-accent-glow:0 0 40px rgba(155,111,232,.09);--vo-pill-bg:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+--vo-title-1:rgba(244,241,236,.58);--vo-grad-title-2:linear-gradient(100deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.88) 48%,rgba(232,223,255,.84) 76%,rgba(196,164,255,.82) 100%);
+--vo-grad-giant:linear-gradient(180deg,rgba(255,255,255,.80) 10%,rgba(232,223,255,.58) 55%,rgba(196,164,255,0) 92%);
+--bg:var(--vo-bg);--txt:var(--vo-ink);--mut:var(--vo-muted);--dim:var(--vo-dim);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.10);--plat:var(--vo-grad-title-2)}
+body{color:var(--vo-ink)}
+.wrap{padding:0 48px}
+/* заголовки: 300 / 500, раздел 24px */
+.t{font-size:24px;line-height:1.25;letter-spacing:-.02em}
+.t .a{font-weight:300;color:var(--vo-title-1);letter-spacing:-.025em}
+.t .b{font-weight:500;background:var(--vo-grad-title-2);-webkit-background-clip:text;background-clip:text;letter-spacing:-.03em}
+.hero .l h1{font-size:44px}.fcta .t{font-size:36px}
+.lead{font-size:16px}
+@keyframes bloom{0%,100%{filter:none}40%{filter:drop-shadow(0 0 10px rgba(196,164,255,.22))}}
+/* стекло */
+.glass,.scard,.step,.calc .box,.tiles div,.co,.pill,.chip,.mq span,.lead2 .row,.refuse .box,.founding,.price>div{background:var(--vo-glass-bg);border:1px solid var(--vo-glass-border);box-shadow:var(--vo-glass-hi);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.pill,.chip,.mq span{background:var(--vo-pill-bg);color:rgba(255,255,255,.70);font-size:13px}
+.glass,.scard,.step,.calc .box,.co,.lead2 .row,.refuse .box,.founding,.price>div,.mband .card,.calc .card,.pc{border-radius:16px}
+.tiles div{border-radius:14px}
+.mband .card:before{border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08))}
+.price .full,.step.on{border-color:var(--vo-accent-border);box-shadow:var(--vo-glass-hi),var(--vo-accent-glow)}
+/* свет под стеклом: мягкий из угла .06-.08 */
+.glowbg{filter:none}
+.hero .halo{background:radial-gradient(circle,rgba(196,164,255,.08),transparent 62%)}
+.fcta .halo{background:radial-gradient(ellipse,rgba(196,164,255,.07),transparent 62%)}
+.lit{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(196,164,255,.07),transparent 62%)}
+/* кнопки: светлое стекло, белый текст */
+.btn{height:46px;padding:0 24px;border-radius:13px;font-weight:500;color:var(--vo-ink);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.35)}
+.btn:after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.10)}
+footer .cols a.btn{color:var(--vo-ink)}
+/* вес не выше 600, цифры 500 до 40px */
+.bigword{font-weight:600;background:var(--vo-grad-giant);-webkit-background-clip:text;background-clip:text;opacity:.14}
+.hero .bigword{font-size:min(22vw,320px)}.wf .bigword{font-size:220px}.proof .vword{font-size:180px}
+.step .n{font-weight:500;font-size:48px;background:linear-gradient(180deg,rgba(244,241,236,.32),rgba(244,241,236,.06));-webkit-background-clip:text;background-clip:text}
+.pc .vt{font-weight:600;font-size:56px}
+.tiles b{font-weight:500;font-size:16px;color:rgba(244,241,236,.82);background:none;-webkit-text-fill-color:currentColor}
+.tiles span{font-size:13px}
+.calc .res strong{font-size:40px;font-weight:500;background:none;color:rgba(244,241,236,.82);-webkit-text-fill-color:currentColor}
+.calc .ln b{font-weight:500}
+.team .stats b{font-size:36px;font-weight:500;color:rgba(244,241,236,.82)}
+.hero .r strong{font-size:22px;font-weight:500}
+.scard .nm h3{font-size:22px;font-weight:500}.slide h3{font-size:22px}.slide h3 b{font-weight:500}
+.co b{font-size:15px;font-weight:500}.co span{font-size:13px}
+.sd .it h3{font-size:18px;font-weight:500}.pc .cap b{font-size:18px;font-weight:500}.price h3{font-size:20px;font-weight:500}
+.faq summary{font-size:16px;font-weight:500}.step .more h4{font-size:18px;font-weight:500}.step h4{font-size:15px;font-weight:500}
+/* иконки: линейные лаванда, около 20px */
+.scard .nm svg{width:26px;height:26px}.scard .nm svg *,.lead2 .row svg *,.step .ic *{stroke:#C4A4FF}
+.lead2 .row svg{width:22px;height:22px}.step .ic{width:22px;height:22px}
+.strip b svg{width:18px;height:18px;stroke:#C4A4FF;opacity:1}
+/* отступы: не впритык */
+.mband .card{padding:56px 0 0 56px}
+.scard{padding:48px 0 0 48px}
+.tiles{gap:14px}.tiles div{padding:18px 16px}
+.lead2 .row{padding:22px 26px}
+.calc .card{padding:56px}.calc .box{padding:32px}
+.co{padding:16px 22px}
+.step{padding:30px}.step .ic{left:30px}.step h4{left:30px;right:30px;bottom:30px}.step .more{left:32px;right:32px;bottom:32px}
+.price>div{padding:40px}.founding{padding:22px 30px}
+.refuse .box{padding:34px 38px}
+.pc .cap{left:32px;right:32px;bottom:30px}
+.faq summary{padding:24px 4px}.faq details p{padding:0 44px 24px 4px}
+/* слои: плашки уходят за телефон */
+.slide .ph{z-index:4}.co{z-index:2}
+.co.c1{left:calc(50% - 330px);top:470px}.co.c2{left:calc(50% + 70px);top:220px;padding-left:96px}
+.co.c1{padding-right:96px}
+/* первый экран в сетке */
+.hero .l{left:48px;top:50%;transform:translateY(-30%)}.hero .l.rv{transform:translateY(calc(-30% + 28px))}.hero .l.rv.in{transform:translateY(-30%)}
+.hero .r{right:48px}
+.hero .l .acts{position:static;transform:none;left:auto;bottom:auto;display:flex;gap:12px;margin-top:30px}
+.scard{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(14,14,19,.88);box-shadow:var(--vo-glass-hi),0 -24px 60px rgba(0,0,0,.55)}
+@media (max-width:1000px){
+ .wrap{padding:0 24px}
+ .t{font-size:22px}.hero .l h1{font-size:32px}.fcta .t{font-size:28px}
+ .hero .stage{padding:110px 24px 0}.hero .l,.hero .l.rv,.hero .l.rv.in{transform:none}
+ .mband .card{padding:32px 24px 0}.scard{padding:30px 24px 0}.calc .card{padding:30px 24px}.calc .box{padding:24px}
+ .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles div{max-width:none}
+ .lead2 .row{padding:18px 20px}.price>div{padding:30px 24px}.refuse .box{padding:26px 24px}
+ .co{padding:12px 16px}.co.c1{left:12px;top:480px;padding-right:16px}.co.c2{left:auto;right:12px;top:200px;padding-left:16px}
+ .co{display:none}
+ .tiles{grid-template-columns:1fr;gap:8px}.tiles div{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:14px 18px}.tiles b{margin-top:0;text-align:right}
+ .step{padding:24px}.step h4{left:96px}.step .more{left:24px;right:24px;bottom:24px}
+ .pc .cap{left:24px;right:24px}
+ .hero .bigword{font-size:28vw}
+}
 </style>
 </head>
 <body>
@@ -316,18 +405,17 @@ footer .bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);co
  <div class="bigword">VOLYO</div>
  <div class="glowbg halo"></div>
  <div class="stage">
-  <div class="ring"></div>
   <div class="l rv">
    <span class="pill">Daily discipline system</span>
    <h1 class="t"><span class="a">Become who</span><span class="b">you want to be</span></h1>
    <p>Tasks, habits and focus in one place. Every morning you know what to do, and every action leaves a mark</p>
+   <div class="acts"><a class="btn" href="https://volyo.app/">Start free</a><a class="btn ghost" href="#how">How it works</a></div>
   </div>
   <div class="r rv d2">
    <strong>Founding 100</strong>
    <p>The first hundred pay once and keep full access forever, including every future feature</p>
   </div>
   <img class="ph" src="img/ip-home.webp" alt="VOLYO home screen">
-  <div class="acts rv d3"><a class="btn ghost" href="#how">How it works</a><a class="btn" href="https://volyo.app/">Start free</a></div>
   <div class="fade"></div>
  </div>
 </section>
@@ -341,7 +429,7 @@ footer .bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);co
 </div></div>
 
 <!-- MBAND -->
-<section class="mband"><div class="wrap">
+<section class="mband"><div class="lit" style="left:-200px;top:0;width:800px;height:800px"></div><div class="lit" style="right:-200px;bottom:-200px;width:700px;height:700px"></div><div class="wrap">
  <div class="card glass rv">
   <div class="txt">
    <h2 class="t"><span class="a">One app instead of five</span><span class="b">for the day and the long goal</span></h2>
@@ -403,7 +491,7 @@ footer .bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);co
 </section>
 
 <!-- STACK -->
-<section class="stack" id="inside"><div class="wrap">
+<section class="stack" id="inside"><div class="lit" style="left:-250px;top:300px;width:900px;height:900px"></div><div class="lit" style="right:-250px;top:1400px;width:900px;height:900px"></div><div class="wrap">
  <div class="head center"><h2 class="t rv"><span class="a">What’s inside</span><span class="b">VOLYO</span></h2></div>
 
  <div class="scard" style="top:200px">
@@ -440,7 +528,7 @@ footer .bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);co
 </div></section>
 
 <!-- LEADGEN -->
-<section class="lead2"><div class="wrap">
+<section class="lead2"><div class="lit" style="right:-200px;top:-100px;width:800px;height:800px"></div><div class="wrap">
  <div class="grid">
   <h2 class="t rv"><span class="a">Recognise</span><span class="b">yourself?</span></h2>
   <div class="rows">
@@ -453,7 +541,7 @@ footer .bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);co
 </div></section>
 
 <!-- CALC -->
-<section class="calc" style="padding-top:40px"><div class="wrap">
+<section class="calc" style="padding-top:40px"><div class="lit" style="left:-200px;top:-100px;width:800px;height:800px"></div><div class="wrap">
  <div class="card glass rv">
   <div>
    <h2 class="t"><span class="a">What does 1% a day</span><span class="b">turn into? Count in a second</span></h2>
@@ -529,7 +617,7 @@ footer .bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);co
 </section>
 
 <!-- PRICING -->
-<section id="pricing"><div class="wrap center">
+<section id="pricing"><div class="lit" style="left:50%;top:100px;width:1000px;height:800px;margin-left:-500px"></div><div class="wrap center">
  <h2 class="t rv"><span class="a">Start free</span><span class="b">go deeper when you’re ready</span></h2>
  <div class="price">
   <div class="glass rv"><h3>Free</h3><p class="sub">Everything for a daily rhythm</p>
@@ -543,7 +631,7 @@ footer .bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);co
 </div></section>
 
 <!-- REFUSE -->
-<section class="refuse"><div class="wrap">
+<section class="refuse"><div class="lit" style="right:-200px;top:-150px;width:700px;height:700px"></div><div class="wrap">
  <div class="grid">
   <h2 class="t rv"><span class="a">VOLYO is not</span><span class="b">for you if</span></h2>
   <div class="box glass rv d1">
