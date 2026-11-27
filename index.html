@@ -1,0 +1,458 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLYO — your daily discipline system</title>
+<meta name="description" content="VOLYO is a daily discipline system: tasks, habits and focus in one place, built on proven methods. Every day you know what to do, and every action leaves a mark.">
+<link rel="icon" href="../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#07070B;--bg2:#0C0B12;--line:rgba(255,255,255,.08);--txt:rgba(244,241,236,.88);--mut:#8E8A98;--dim:rgba(244,241,236,.58);
+ --lav:#C4A4FF;--vio:#9B6FE8;
+ --grad:linear-gradient(100deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.88) 48%,rgba(232,223,255,.84) 76%,rgba(196,164,255,.82) 100%);
+ --glass:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(16,16,22,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}html{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+section{position:relative;padding:112px 0}
+.tag{display:inline-block;padding:7px 16px;border-radius:999px;border:1px solid rgba(196,164,255,.45);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));font-size:12px;font-weight:500;color:rgba(255,255,255,.72)}
+.t{margin-top:20px;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+.t .a{display:block;font-weight:300;color:var(--dim)}
+.t .b{display:block;font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h2.t{font-size:34px}
+.lead{margin-top:16px;max-width:36em;color:var(--mut);text-wrap:pretty}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:13px;font-weight:500;font-size:15px;color:#F4F1EC;border:1px solid rgba(255,255,255,.17);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background .2s}
+.btn:hover{background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.06))}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.10);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.light{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(196,164,255,.08),transparent 62%)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,7,11,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:68px;gap:32px}
+nav .logo img{height:22px;width:auto}
+nav .links{display:flex;gap:28px;margin-left:auto;font-size:14px;color:var(--mut)}
+nav .links a:hover{color:var(--txt)}
+nav .btn{height:40px;font-size:14px}
+
+/* hero */
+.hero{padding:160px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:48px}
+.hero .lead{font-size:17px}
+.hero .acts{display:flex;gap:12px;margin-top:32px}
+.hero .note{margin-top:20px;font-size:13px;color:var(--mut)}
+.hero .vis{position:relative;height:640px}
+.hero .vis .v{position:absolute;left:10px;top:150px;width:560px;opacity:.35;filter:blur(1px) drop-shadow(0 40px 80px rgba(91,47,190,.35))}
+.hero .vis .ph{position:absolute;right:10px;top:0;width:330px;transform:rotate(4deg);filter:drop-shadow(-24px 50px 60px rgba(0,0,0,.75))}
+
+/* methods strip */
+.methods{padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.methods .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.methods span{font-size:15px;color:var(--mut)}
+.methods b{font-weight:500;font-size:17px;color:var(--dim)}
+
+/* pains */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.pain{padding:28px}
+.pain i{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-bottom:14px}
+.pain b{display:block;font-weight:500;font-size:19px;line-height:1.35;color:var(--txt)}
+.pain p{margin-top:10px;font-size:15px;color:var(--mut)}
+.answer{margin-top:28px;font-size:17px;color:var(--dim)}
+.answer b{font-weight:500;color:var(--txt)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.calc .box{padding:40px}
+.calc label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.calc label b{color:var(--txt);font-weight:500}
+.calc input[type=range]{width:100%;margin:18px 0 32px;accent-color:var(--vio)}
+.calc .res{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc .res div{padding:20px;border-radius:14px;border:1px solid var(--line)}
+.calc .res div.up{border-color:rgba(155,111,232,.5);box-shadow:0 0 40px rgba(155,111,232,.09)}
+.calc .res em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.calc .res strong{display:block;margin-top:6px;font-weight:500;font-size:40px;letter-spacing:-.02em;color:var(--txt);font-variant-numeric:tabular-nums}
+.calc .foot{margin-top:18px;font-size:13px;color:var(--mut)}
+.calc svg{width:100%;height:auto;margin-top:24px}
+
+/* features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat.rev .txt{order:2}
+.feat h3.t{font-size:28px}
+.feat ul{list-style:none;margin-top:24px;display:grid;gap:12px}
+.feat li{display:flex;gap:12px;font-size:15px;color:var(--dim)}
+.feat li:before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--lav)}
+.feat .img{display:flex;justify-content:center}
+.feat .img img.ph{width:300px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7))}
+.feat .img img.sheet{width:420px;border-radius:24px;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px rgba(0,0,0,.6)}
+
+/* facets */
+.sides{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px}
+.side{padding:24px 18px;text-align:center}
+.side img{width:120px;height:120px;object-fit:contain;margin:0 auto 14px;-webkit-mask:radial-gradient(closest-side,#000 74%,transparent)}
+.side b{display:block;font-weight:500;font-size:17px}
+.side p{margin-top:6px;font-size:13px;line-height:1.5;color:var(--mut)}
+.journey{display:flex;align-items:flex-end;justify-content:center;gap:40px;margin-top:64px}
+.journey figure{text-align:center}
+.journey figure img{margin:0 auto}
+.journey figcaption{margin-top:14px;font-size:14px;color:var(--mut)}
+.journey .dots{width:160px;border-top:2px dotted rgba(196,164,255,.45);margin-bottom:110px}
+
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.prog{position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.10);min-height:300px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
+.prog .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.prog .bg{filter:brightness(1.35)}.prog .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,0) 30%,rgba(7,7,11,.8) 85%)}
+.prog>*:not(.bg){position:relative}
+.prog b{font-weight:500;font-size:24px;color:#F4F1EC}
+.prog p{margin-top:4px;font-size:15px;color:var(--dim)}
+.prog em{align-self:flex-start;display:inline-block;margin-top:14px;font-style:normal;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--dim)}
+.prog.main{border-color:rgba(155,111,232,.5)}
+
+/* gemcutter */
+.gc{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.gc .img{display:flex;justify-content:center}
+.gc .img img{width:300px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7))}
+.steps{margin-top:28px;display:grid;gap:0}
+.steps div{padding:18px 0;border-top:1px solid var(--line)}
+.steps b{display:block;font-weight:500;font-size:17px}
+.steps p{font-size:15px;color:var(--mut)}
+.experts{margin-top:24px;font-size:13px;color:var(--mut)}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.how .glass{padding:28px}
+.how i{font-style:normal;font-size:13px;color:rgba(255,255,255,.55)}
+.how b{display:block;margin-top:12px;font-weight:500;font-size:19px}
+.how p{margin-top:8px;font-size:15px;color:var(--mut)}
+
+/* pricing */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;max-width:900px;margin-left:auto;margin-right:auto}
+.price .glass{padding:32px}
+.price .full{border-color:rgba(155,111,232,.5);box-shadow:0 0 40px rgba(155,111,232,.09),inset 0 1px 0 rgba(255,255,255,.14)}
+.price h3{font-weight:500;font-size:20px}
+.price .sub{margin-top:4px;font-size:14px;color:var(--mut)}
+.price ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.price li{display:flex;gap:10px;font-size:15px;color:var(--dim)}
+.price li:before{content:"✓";flex:none;color:var(--lav);font-size:14px}
+.price .btn{margin-top:28px;width:100%}
+.founding{margin:28px auto 0;max-width:900px;padding:20px 28px;display:flex;align-items:center;gap:20px;border-radius:16px;border:1px dashed rgba(196,164,255,.35)}
+.founding span{font-size:14px;font-weight:500;color:rgba(255,255,255,.8);white-space:nowrap}
+.founding p{font-size:15px;color:var(--dim)}
+
+/* not for */
+.nf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.nf div{padding:24px 0;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}
+
+/* faq */
+.faq{max-width:780px;margin:48px auto 0}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:500;font-size:17px;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--mut);font-weight:300;font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{padding:0 0 22px;font-size:15px;color:var(--mut);max-width:40em}
+
+/* final */
+.final{text-align:center;overflow:hidden}
+.final .ic{width:120px;margin:0 auto 28px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7))}
+.final h2.t{font-size:40px}
+.final .acts{display:flex;justify-content:center;gap:12px;margin-top:32px}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--txt)}
+
+@media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr);gap:28px}.calc .box{padding:24px}.calc .res strong{font-size:30px}
+ .wrap{padding:0 20px}
+ section{padding:80px 0}
+ nav .links{display:none}nav .right{margin-left:auto;gap:8px}nav .right .btn{padding:0 14px}
+ .hero{padding:120px 0 40px}
+ .hero .wrap,.calc,.feat,.gc{grid-template-columns:1fr;gap:40px}
+ .hero h1{font-size:36px}
+ h2.t{font-size:28px}
+ .hero .vis{height:520px}
+ .hero .vis .v{width:280px;left:0}
+ .hero .vis .ph{width:250px;right:20px}
+ .feat.rev .txt{order:0}
+ .cards3,.how,.nf,.progs,.price{grid-template-columns:1fr}
+ .sides{grid-template-columns:repeat(2,1fr)}
+ .journey{gap:16px}.journey .dots{width:60px}
+ .founding{flex-direction:column;align-items:flex-start}
+}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}.lang button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;font-size:13px;color:rgba(255,255,255,.55)}.lang button.on{background:rgba(255,255,255,.1);color:#fff}nav .right{display:flex;align-items:center;gap:14px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top"><img src="img/logo.png" alt="VOLYO"></a>
+ <div class="links"><a href="#features">Features</a><a href="#facets">Facets</a><a href="#programs">Programs</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+ <div class="right"><div class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div><a class="btn" href="https://volyo.app/">Open VOLYO</a></div>
+</div></nav>
+
+<!-- 1 hero -->
+<section class="hero" id="top">
+ <div class="light" style="left:-300px;top:-200px;width:1000px;height:1000px"></div>
+ <div class="wrap">
+  <div>
+   <span class="tag">Daily discipline system</span>
+   <h1 class="t"><span class="a">Become who</span><span class="b">you want to be</span></h1>
+   <p class="lead">Tasks, habits and focus in one place. Every morning you know what to do, and every action leaves a mark</p>
+   <div class="acts"><a class="btn" href="https://volyo.app/">Start free</a><a class="btn ghost" href="#how">How it works</a></div>
+   <p class="note">Works on iPhone, Android and the web</p>
+  </div>
+  <div class="vis">
+   <img class="ph" src="img/phone-home.webp" alt="VOLYO home screen">
+  </div>
+ </div>
+</section>
+
+<!-- 2 methods -->
+<div class="methods"><div class="wrap">
+ <span>Built on methods by</span><b>James Clear</b><b>David Allen</b><b>Cal Newport</b><b>BJ Fogg</b>
+</div></div>
+
+<!-- 3 pains -->
+<section>
+ <div class="wrap">
+  <span class="tag">Recognise yourself?</span>
+  <h2 class="t"><span class="a">Big plans on Monday</span><span class="b">and nothing left by Friday</span></h2>
+  <div class="cards3">
+   <div class="pain glass"><i>01</i><b>Plans fall apart by Wednesday</b><p>The list keeps growing, the day goes elsewhere</p></div>
+   <div class="pain glass"><i>02</i><b>Five apps, none of them talk</b><p>Tasks here, habits there, notes somewhere else</p></div>
+   <div class="pain glass"><i>03</i><b>Motivation lasts a week</b><p>One missed day and the whole streak is gone</p></div>
+  </div>
+  <p class="answer">VOLYO keeps <b>the day, the habits and the long goal</b> in one system, so discipline stops depending on mood</p>
+ </div>
+</section>
+
+<!-- 4 calculator -->
+<section>
+ <div class="light" style="right:-300px;top:0;width:900px;height:900px"></div>
+ <div class="wrap calc">
+  <div>
+   <span class="tag">The 1% rule</span>
+   <h2 class="t"><span class="a">Small steps every day</span><span class="b">change everything</span></h2>
+   <p class="lead">Move the slider and see what 1% better or worse each day turns into</p>
+  </div>
+  <div class="box glass">
+   <label>Days of steady work <b id="dv">365 days</b></label>
+   <input id="dr" type="range" min="1" max="365" value="365">
+   <div class="res">
+    <div class="up"><em>1% better every day</em><strong id="up">×37.8</strong></div>
+    <div><em>1% worse every day</em><strong id="dn">×0.03</strong></div>
+   </div>
+   <svg id="cv" viewBox="0 0 400 140" preserveAspectRatio="none"></svg>
+   <p class="foot">1.01 to the power of days. Plain math, no promises</p>
+  </div>
+ </div>
+</section>
+
+<!-- 5 features -->
+<section id="features">
+ <div class="wrap">
+  <div class="center"><span class="tag">Features</span>
+   <h2 class="t"><span class="a">Tasks, habits and focus</span><span class="b">in one place</span></h2></div>
+
+  <div class="feat">
+   <div class="txt"><span class="tag">Today</span>
+    <h3 class="t"><span class="a">Know what to do</span><span class="b">every morning</span></h3>
+    <ul><li>The day, habits and focus in one ring</li><li>The next task with time left until it starts</li><li>Close the day in a minute in the evening</li></ul></div>
+   <div class="img"><img class="ph" src="img/phone-home.webp" alt="Today screen"></div>
+  </div>
+
+  <div class="feat rev">
+   <div class="txt"><span class="tag">Voice or text</span>
+    <h3 class="t"><span class="a">Say your whole day</span><span class="b">VOLYO plans it</span></h3>
+    <ul><li>One phrase becomes several tasks</li><li>Date, time and area are filled in for you</li><li>Works in English and Russian</li></ul></div>
+   <div class="img"><img class="sheet" src="img/voice.webp" alt="Voice input"></div>
+  </div>
+
+  <div class="feat">
+   <div class="txt"><span class="tag">Plans</span>
+    <h3 class="t"><span class="a">Your whole week</span><span class="b">on one screen</span></h3>
+    <ul><li>Day, week and month views</li><li>Priority matrix for what matters most</li><li>A score for every day of the week</li></ul></div>
+   <div class="img"><img class="ph" src="img/phone-plans.webp" alt="Plans screen"></div>
+  </div>
+
+  <div class="feat rev">
+   <div class="txt"><span class="tag">Habits</span>
+    <h3 class="t"><span class="a">One tap a day</span><span class="b">a miss won’t reset your streak</span></h3>
+    <ul><li>Mark a habit in one tap</li><li>A streak breaks only after two misses in a row</li><li>See every habit across the month</li></ul></div>
+   <div class="img"><img class="ph" src="img/phone-habits.webp" alt="Habits screen"></div>
+  </div>
+
+  <div class="feat">
+   <div class="txt"><span class="tag">Progress</span>
+    <h3 class="t"><span class="a">See your growth</span><span class="b">in real numbers</span></h3>
+    <ul><li>Execution, persistence and wins</li><li>Weekly score with an 80% target</li><li>Only what you actually did is counted</li></ul></div>
+   <div class="img"><img class="ph" src="img/phone-progress.webp" alt="Progress screen"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 facets -->
+<section id="facets">
+ <div class="light" style="left:50%;top:200px;width:1000px;height:1000px;margin-left:-500px"></div>
+ <div class="wrap center">
+  <span class="tag">Five facets</span>
+  <h2 class="t"><span class="a">Every habit</span><span class="b">shapes who you become</span></h2>
+  <p class="lead">Your habits cut 57 facets of your inner diamond</p>
+  <div class="sides">
+   <div class="side glass"><img src="img/side-str.webp" alt=""><b>Strength</b><p>Body and energy: sleep, movement, food</p></div>
+   <div class="side glass"><img src="img/side-int.webp" alt=""><b>Mind</b><p>Knowledge and skills</p></div>
+   <div class="side glass"><img src="img/side-spi.webp" alt=""><b>Spirit</b><p>Calm, balance and close people</p></div>
+   <div class="side glass"><img src="img/side-biz.webp" alt=""><b>Work</b><p>Work, projects and money</p></div>
+   <div class="side glass"><img src="img/side-dis.webp" alt=""><b>Discipline</b><p>Keeping promises to yourself</p></div>
+  </div>
+  <div class="journey">
+   <figure><img src="img/gem-dark.webp" alt="" style="width:150px;filter:brightness(1.5)"><figcaption>Day 1</figcaption></figure>
+   <div class="dots"></div>
+   <figure><img src="img/gem-lit.webp" alt="" style="width:300px;filter:drop-shadow(0 30px 80px rgba(155,111,232,.45))"><figcaption>Day 100</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- 7 programs -->
+<section id="programs">
+ <div class="wrap">
+  <span class="tag">Built-in programs</span>
+  <h2 class="t"><span class="a">Proven methods</span><span class="b">to reach your goals</span></h2>
+  <p class="lead">The most popular goal systems, ready to start in one tap</p>
+  <div class="progs">
+   <div class="prog main"><div class="bg" style="background-image:url(img/prog-w12.webp)"></div><b>12 weeks</b><p>A year’s results in one quarter</p><em>Up to 3 goals · weekly score</em></div>
+   <div class="prog"><div class="bg" style="background-image:url(img/prog-h75.webp)"></div><b>75 days</b><p>The no-compromise challenge</p><em>Miss a day, start again</em></div>
+   <div class="prog"><div class="bg" style="background-image:url(img/prog-m6.webp)"></div><b>Six-Month Theory</b><p>One big goal in half a year</p><em>26 weeks of steady steps</em></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 gemcutter -->
+<section>
+ <div class="wrap gc">
+  <div class="img"><img src="img/phone-gemcutter.webp" alt="The Gemcutter"></div>
+  <div>
+   <span class="tag">Weekly review</span>
+   <h2 class="t"><span class="a">Your week, reviewed</span><span class="b">like an expert would</span></h2>
+   <div class="steps">
+    <div><b>Sees the patterns</b><p>Which days, habits and goals keep the rhythm</p></div>
+    <div><b>Finds the root cause</b><p>One, not ten, explained with your own numbers</p></div>
+    <div><b>Gives a principle and a plan</b><p>What to keep, what to drop and where to start</p></div>
+   </div>
+   <p class="experts">Principles from Atomic habits, Getting Things Done, Deep Work and Tiny Habits methods</p>
+  </div>
+ </div>
+</section>
+
+<!-- 9 how -->
+<section id="how">
+ <div class="wrap center">
+  <span class="tag">How it works</span>
+  <h2 class="t"><span class="a">A few minutes a day</span><span class="b">and the rhythm holds itself</span></h2>
+  <div class="how" style="text-align:left">
+   <div class="glass"><i>Morning</i><b>See the main thing</b><p>The day’s tasks, habits and focus on one screen</p></div>
+   <div class="glass"><i>Day</i><b>Mark in one tap</b><p>Every done task and habit leaves a mark</p></div>
+   <div class="glass"><i>Evening</i><b>Close the day</b><p>Energy, sleep, the win of the day and the main thing for tomorrow</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 pricing -->
+<section id="pricing">
+ <div class="wrap center">
+  <span class="tag">Pricing</span>
+  <h2 class="t"><span class="a">Start free</span><span class="b">go deeper when you’re ready</span></h2>
+  <div class="price" style="text-align:left">
+   <div class="glass"><h3>Free</h3><p class="sub">Everything for a daily rhythm</p>
+    <ul><li>Tasks, calendar and Today</li><li>3 habits with a streak</li><li>Last 7 days of progress</li><li>Message of the day and journal</li><li>Five facets</li></ul>
+    <a class="btn ghost" href="https://volyo.app/">Start free</a></div>
+   <div class="glass full"><h3>Full access</h3><p class="sub">For people who build themselves seriously</p>
+    <ul><li>All programs</li><li>Unlimited habits</li><li>Progress over months and the year</li><li>Weekly review by the Gemcutter</li><li>Voice input and streak protection</li><li>Groups of 2–5 people</li></ul>
+    <a class="btn" href="https://volyo.app/">Get full access</a></div>
+  </div>
+  <div class="founding"><span>Founding 100</span><p>The first hundred pay once and keep everything forever, including future features</p></div>
+ </div>
+</section>
+
+<!-- 11 not for -->
+<section>
+ <div class="wrap">
+  <span class="tag">Honestly</span>
+  <h2 class="t"><span class="a">VOLYO is not for you</span><span class="b">if you want a quick fix</span></h2>
+  <div class="nf">
+   <div>You want results without daily steps</div>
+   <div>You need a team project manager, not a personal system</div>
+   <div>You’re looking for motivation, not a rhythm</div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 faq -->
+<section id="faq">
+ <div class="wrap">
+  <div class="center"><span class="tag">FAQ</span><h2 class="t"><span class="a">Questions</span><span class="b">and short answers</span></h2></div>
+  <div class="faq">
+   <details><summary>What is VOLYO?</summary><p>A daily discipline system: tasks, habits, focus, programs and progress in one app</p></details>
+   <details><summary>Where does it work?</summary><p>On iPhone, Android and in any browser. Your data syncs across devices</p></details>
+   <details><summary>Is it free?</summary><p>Yes, the core is free. Full access opens programs, unlimited habits, long-term progress and the weekly review</p></details>
+   <details><summary>What happens if I miss a day?</summary><p>Nothing breaks. A streak ends only after two misses in a row, and every done day stays with you</p></details>
+   <details><summary>What is the Gemcutter?</summary><p>A weekly review that finds the main reason your week slipped and gives a principle and a plan</p></details>
+   <details><summary>Is my data private?</summary><p>No ads. You can export or delete all your data at any time</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- 13 final -->
+<section class="final">
+ <div class="light" style="left:50%;top:0;width:1100px;height:1100px;margin-left:-550px"></div>
+ <div class="wrap">
+  <img class="ic" src="img/icon.webp" alt="">
+  <h2 class="t"><span class="a">Discipline is</span><span class="b">the path to freedom</span></h2>
+  <div class="acts"><a class="btn" href="https://volyo.app/">Start free</a></div>
+ </div>
+</section>
+
+<footer><div class="wrap">
+ <span>© 2026 VOLYO</span>
+</div></footer>
+
+<script>
+function ruDays(n){var a=n%10,b=n%100;return a===1&&b!==11?'день':a>=2&&a<=4&&(b<10||b>=20)?'дня':'дней'}
+(function(){
+ var r=document.getElementById('dr'),dv=document.getElementById('dv'),up=document.getElementById('up'),dn=document.getElementById('dn'),cv=document.getElementById('cv');
+ function f(x){return x>=10?x.toFixed(1):x>=1?x.toFixed(2):x.toFixed(2)}
+ function draw(){var d=+r.value;dv.textContent=d+' '+(window.LANG==='ru'?ruDays(d):(d===1?'day':'days'));up.textContent='×'+f(Math.pow(1.01,d));dn.textContent='×'+f(Math.pow(.99,d));
+  var pu='',pd='',mx=Math.pow(1.01,365);for(var i=0;i<=d;i+=Math.max(1,Math.round(d/80))){var x=i/365*400;pu+=(pu?'L':'M')+x.toFixed(1)+' '+(140-Math.pow(1.01,i)/mx*130).toFixed(1);pd+=(pd?'L':'M')+x.toFixed(1)+' '+(140-Math.pow(.99,i)/mx*130).toFixed(1)}
+  cv.innerHTML='<path d="'+pu+'" fill="none" stroke="#C4A4FF" stroke-width="2.5"/><path d="'+pd+'" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><line x1="0" y1="139" x2="400" y2="139" stroke="rgba(255,255,255,.1)"/>'}
+ window.redraw=draw;r.addEventListener('input',draw);draw();
+})();
+</script>
+<script>
+(function(){
+ var RU={"Features": "Функции", "Facets": "Грани", "Programs": "Программы", "Pricing": "Тарифы", "FAQ": "Вопросы", "Open VOLYO": "Открыть VOLYO", "Daily discipline system": "Система ежедневной дисциплины", "Become who": "Становись тем,", "you want to be": "кем хочешь быть", "Tasks, habits and focus in one place. Every morning you know what to do, and every action leaves a mark": "Дела, привычки и фокус в одном месте. Каждое утро понятно, что делать, и каждое действие оставляет след", "Start free": "Начать бесплатно", "How it works": "Как это работает", "Works on iPhone, Android and the web": "Работает на iPhone, Android и в браузере", "Built on methods by": "В основе методы", "Recognise yourself?": "Узнаёшь себя?", "Big plans on Monday": "В понедельник большие планы,", "and nothing left by Friday": "а к пятнице от них ничего", "Plans fall apart by Wednesday": "К среде планы разваливаются", "The list keeps growing, the day goes elsewhere": "Список растёт, а день уходит на другое", "Five apps, none of them talk": "Пять приложений, и все порознь", "Tasks here, habits there, notes somewhere else": "Дела в одном, привычки в другом, заметки в третьем", "Motivation lasts a week": "Мотивации хватает на неделю", "One missed day and the whole streak is gone": "Один пропуск, и вся серия сгорает", "VOLYO keeps": "VOLYO держит", "the day, the habits and the long goal": "день, привычки и большую цель", "in one system, so discipline stops depending on mood": "в одной системе, и дисциплина перестаёт зависеть от настроения", "The 1% rule": "Правило 1%", "Small steps every day": "Маленькие шаги каждый день", "change everything": "меняют всё", "Move the slider and see what 1% better or worse each day turns into": "Подвигай ползунок и посмотри, во что превращается 1% лучше или хуже каждый день", "Days of steady work": "Дней ровной работы", "1% better every day": "На 1% лучше каждый день", "1% worse every day": "На 1% хуже каждый день", "1.01 to the power of days. Plain math, no promises": "1,01 в степени дней. Просто математика, без обещаний", "Tasks, habits and focus": "Дела, привычки и фокус", "in one place": "в одном месте", "Today": "Главное", "Know what to do": "Каждое утро понятно,", "every morning": "что делать", "The day, habits and focus in one ring": "День, привычки и фокус в одном кольце", "The next task with time left until it starts": "Ближайшее дело и сколько до него осталось", "Close the day in a minute in the evening": "Вечером день закрывается за минуту", "Voice or text": "Голосом или текстом", "Say your whole day": "Скажи весь свой день,", "VOLYO plans it": "VOLYO его распланирует", "One phrase becomes several tasks": "Из одной фразы получается несколько дел", "Date, time and area are filled in for you": "Дата, время и сфера заполняются сами", "Works in English and Russian": "Понимает русский и английский", "Plans": "Планы", "Your whole week": "Вся неделя", "on one screen": "на одном экране", "Day, week and month views": "День, неделя и месяц", "Priority matrix for what matters most": "Матрица приоритетов для самого важного", "A score for every day of the week": "Оценка каждого дня недели", "Habits": "Привычки", "One tap a day": "Одно касание в день,", "a miss won’t reset your streak": "и пропуск не обнулит серию", "Mark a habit in one tap": "Отметка привычки одним касанием", "A streak breaks only after two misses in a row": "Серия рвётся только после двух пропусков подряд", "See every habit across the month": "Каждая привычка видна за весь месяц", "Progress": "Прогресс", "See your growth": "Твой рост", "in real numbers": "в настоящих цифрах", "Execution, persistence and wins": "Выполнение, постоянство и победы", "Weekly score with an 80% target": "Оценка недели с целью 80%", "Only what you actually did is counted": "Считается только то, что сделано на самом деле", "Five facets": "Пять граней", "Every habit": "Каждая привычка", "shapes who you become": "делает тебя тем, кем ты становишься", "Your habits cut 57 facets of your inner diamond": "Привычки гранят 57 граней твоего внутреннего бриллианта", "Strength": "Сила", "Body and energy: sleep, movement, food": "Тело и энергия: сон, движение, еда", "Mind": "Интеллект", "Knowledge and skills": "Знания и навыки", "Spirit": "Дух", "Calm, balance and close people": "Спокойствие, баланс и близкие", "Work": "Дело", "Work, projects and money": "Работа, проекты и деньги", "Discipline": "Дисциплина", "Keeping promises to yourself": "Держать обещания себе", "Day 1": "День 1", "Day 100": "День 100", "Built-in programs": "Встроенные программы", "Proven methods": "Проверенные методики", "to reach your goals": "для твоих целей", "The most popular goal systems, ready to start in one tap": "Самые популярные системы достижения целей, запускаются одним касанием", "12 weeks": "12 недель", "A year’s results in one quarter": "Результат года за один квартал", "Up to 3 goals · weekly score": "До 3 целей и оценка недели", "75 days": "75 дней", "The no-compromise challenge": "Челлендж без компромиссов", "Miss a day, start again": "Пропуск значит старт заново", "Six-Month Theory": "Теория шести месяцев", "One big goal in half a year": "Одна большая цель за полгода", "26 weeks of steady steps": "26 недель ровных шагов", "Weekly review": "Разбор недели", "Your week, reviewed": "Твоя неделя глазами", "like an expert would": "эксперта", "Sees the patterns": "Видит закономерности", "Which days, habits and goals keep the rhythm": "Какие дни, привычки и цели держат ритм", "Finds the root cause": "Находит главную причину", "One, not ten, explained with your own numbers": "Одну, а не десять, на твоих же цифрах", "Gives a principle and a plan": "Даёт принцип и план", "What to keep, what to drop and where to start": "Что оставить, что убрать и с чего начать", "Principles from Atomic habits, Getting Things Done, Deep Work and Tiny Habits methods": "Принципы из методов Atomic Habits, Getting Things Done, Deep Work и Tiny Habits", "A few minutes a day": "Несколько минут в день,", "and the rhythm holds itself": "и ритм держится сам", "Morning": "Утро", "See the main thing": "Видишь главное", "The day’s tasks, habits and focus on one screen": "Дела, привычки и фокус дня на одном экране", "Day": "День", "Mark in one tap": "Отмечаешь одним касанием", "Every done task and habit leaves a mark": "Каждое дело и привычка оставляют след", "Evening": "Вечер", "Close the day": "Закрываешь день", "Energy, sleep, the win of the day and the main thing for tomorrow": "Энергия, сон, победа дня и главное на завтра", "go deeper when you’re ready": "дальше, когда будешь готов", "Free": "Бесплатно", "Everything for a daily rhythm": "Всё для ежедневного ритма", "Tasks, calendar and Today": "Дела, календарь и Главное", "3 habits with a streak": "3 привычки с серией", "Last 7 days of progress": "Прогресс за последние 7 дней", "Message of the day and journal": "Послание дня и дневник", "Full access": "Полный доступ", "For people who build themselves seriously": "Для тех, кто всерьёз строит себя", "All programs": "Все программы", "Unlimited habits": "Привычки без ограничений", "Progress over months and the year": "Прогресс за месяцы и год", "Weekly review by the Gemcutter": "Разбор недели от Огранщика", "Voice input and streak protection": "Голосовой ввод и защита серии", "Groups of 2–5 people": "Группы на 2–5 человек", "Get full access": "Открыть полный доступ", "The first hundred pay once and keep everything forever, including future features": "Первые сто платят один раз и получают всё навсегда, включая будущие функции", "Honestly": "Честно", "VOLYO is not for you": "VOLYO не для тебя,", "if you want a quick fix": "если нужен быстрый результат", "You want results without daily steps": "Хочется результата без ежедневных шагов", "You need a team project manager, not a personal system": "Нужен командный таск-трекер, а не личная система", "You’re looking for motivation, not a rhythm": "Ищешь мотивацию, а не ритм", "Questions": "Вопросы", "and short answers": "и короткие ответы", "What is VOLYO?": "Что такое VOLYO?", "A daily discipline system: tasks, habits, focus, programs and progress in one app": "Система ежедневной дисциплины: дела, привычки, фокус, программы и прогресс в одном приложении", "Where does it work?": "Где работает?", "On iPhone, Android and in any browser. Your data syncs across devices": "На iPhone, Android и в любом браузере. Данные синхронизируются между устройствами", "Is it free?": "Это бесплатно?", "Yes, the core is free. Full access opens programs, unlimited habits, long-term progress and the weekly review": "Да, основа бесплатная. Полный доступ открывает программы, привычки без ограничений, долгий прогресс и разбор недели", "What happens if I miss a day?": "Что будет, если пропустить день?", "Nothing breaks. A streak ends only after two misses in a row, and every done day stays with you": "Ничего не ломается. Серия рвётся только после двух пропусков подряд, а каждый сделанный день остаётся с тобой", "What is the Gemcutter?": "Кто такой Огранщик?", "A weekly review that finds the main reason your week slipped and gives a principle and a plan": "Разбор недели: находит главную причину, почему неделя просела, и даёт принцип и план", "Is my data private?": "Мои данные в безопасности?", "No ads. You can export or delete all your data at any time": "Без рекламы. Все данные можно выгрузить или удалить в любой момент", "Discipline is": "Дисциплина —", "the path to freedom": "путь к свободе", "Legal": "Документы", "VOLYO home screen": "Главный экран VOLYO", "Today screen": "Экран Главное", "Voice input": "Голосовой ввод", "Plans screen": "Экран Планы", "Habits screen": "Экран Привычки", "Progress screen": "Экран Прогресс", "The Gemcutter": "Огранщик"}, nodes=[], imgs=[];
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+ while(n=w.nextNode()){var t=n.nodeValue.trim();if(t&&RU[t]&&!n.parentNode.closest('script')&&n.parentNode.id!=='dv')nodes.push([n,n.nodeValue,t])}
+ document.querySelectorAll('img[alt]').forEach(function(i){if(RU[i.alt])imgs.push([i,i.alt])});
+ function set(l){window.LANG=l;document.documentElement.lang=l;
+  nodes.forEach(function(x){x[0].nodeValue=l==='ru'?x[1].replace(x[2],RU[x[2]]):x[1]});
+  imgs.forEach(function(x){x[0].alt=l==='ru'?RU[x[1]]:x[1]});
+  document.title=l==='ru'?'VOLYO — система ежедневной дисциплины':'VOLYO — your daily discipline system';
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+  try{localStorage.setItem('volyo-lang',l)}catch(e){}
+  if(window.redraw)window.redraw()}
+ document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+ var q=(location.search.match(/lang=(ru|en)/)||[])[1],saved=null;try{saved=localStorage.getItem('volyo-lang')}catch(e){}
+ set(q||saved||((navigator.language||'').slice(0,2)==='ru'?'ru':'en'));
+})();
+</script>
+</body>
+</html>
