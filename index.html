@@ -390,6 +390,62 @@ footer .cols a.btn{color:var(--vo-ink)}
  .pc .cap{left:24px;right:24px}
  .hero .bigword{font-size:28vw}
 }
+
+/* ===== Единое стекло и стандартный масштаб сайта (28.11) ===== */
+/* все плашки и кнопки: одно стекло */
+.hero .acts .ghost,.btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(16,16,22,.32);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.car .arr,.lang{background:var(--vo-glass-bg);border:1px solid var(--vo-glass-border);box-shadow:var(--vo-glass-hi);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.lang button.on{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.scard{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(16,16,22,.62);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+b,strong{font-weight:500}
+.lead2 .answer b{font-weight:500;color:var(--vo-ink)}
+/* шрифт: текст 15px, читаемый контраст */
+body{font-size:15px;line-height:1.6}
+.lead,.proof .sub,.hero .l p,.fcta p{font-size:15px;color:rgba(244,241,236,.66)}
+.scard p.d,.lead2 .row p,.step .more p,.price li,.refuse .box div,.sd .it p,.faq details p,.car .desc{font-size:15px;color:rgba(244,241,236,.80)}
+.sd .it h3 em{font-size:15px}
+.lead2 .answer{font-size:16px;color:rgba(244,241,236,.66)}
+.hero .l h1{font-size:40px}.fcta .t{font-size:32px}.t{font-size:24px}
+.slide h3{font-size:20px}.scard .nm h3{font-size:20px}.sd .it h3{font-size:17px}.price h3{font-size:18px}
+.hero .r strong{font-size:20px}.hero .r p{font-size:14px}
+.strip b{font-size:16px;font-weight:500}.strip span{font-size:13px}
+.team .stats b{font-size:32px}.calc .res strong{font-size:36px}.calc .ln b{font-size:18px}
+.tiles span{font-size:13px}.tiles b{font-size:15px}
+.chip,.pill,.mq span{font-size:12px}.pill{padding:7px 16px}.chip{padding:5px 13px}.mq span{padding:10px 18px;font-size:13px}
+.co b{font-size:14px}.co span{font-size:12px}
+.faq summary{font-size:15px;padding:20px 4px}
+/* шапка и кнопки стандартные */
+nav .wrap{height:64px}nav .logo img{height:18px}nav .links{font-size:14px;gap:28px}
+.btn{height:44px;padding:0 22px;font-size:14px}.btn.sm{height:36px;padding:0 16px;font-size:13px;border-radius:11px}
+/* контейнер и ритм секций */
+.wrap{max-width:1160px}
+section{padding:96px 0}.mband{padding:80px 0 40px}.proof{padding:64px 0 96px}.stack{padding:96px 0 40px}.fcta{padding:112px 0 96px}
+/* визуалы меньше */
+.hero .stage{height:max(100vh,820px)}
+.hero .ph{width:330px;margin-left:-165px;bottom:-110px}
+.hero .bigword{font-size:min(19vw,260px);top:100px}.wf .bigword{font-size:180px}.proof .vword{font-size:150px}
+.mband .card{min-height:400px;padding:48px 0 0 48px}.mband .phones{min-height:400px}.mband .phones img{width:210px}.mband .phones .p2{left:200px}
+.car{height:720px;margin-top:48px}.slide .ph{width:240px;margin-left:-120px;top:84px}.slide .side{width:160px;top:200px}
+.co.c1{left:calc(50% - 300px);top:430px}.co.c2{left:calc(50% + 60px);top:200px}
+.car .arr{top:360px;width:42px;height:42px}.car .prev{left:calc(50% - 420px)}.car .next{right:calc(50% - 420px)}
+.proof .after{margin-top:72px}
+.scard{min-height:420px;padding:44px 0 0 44px;margin-bottom:48px}.scard .nm{margin-top:26px}.tiles{margin:28px 0 44px}.tiles div{max-width:160px;padding:16px 14px}
+.scard .im img{width:250px;margin-left:-125px}
+.calc .card{padding:48px}.calc .box{padding:28px}
+.sd .o1{width:420px}.sd .o2{width:220px}.sd .o3{width:280px}.sd .list{max-width:640px;margin-top:56px}.sd .it{padding:24px 0}.sd .it img{width:60px;height:60px}.sd .it{grid-template-columns:1fr 60px}
+.wf .row{height:380px;margin-top:48px}.step{height:290px;padding:26px}.step.on{height:380px}.step .n{font-size:40px}.step .ill{width:110px;margin-left:-55px;top:34px}
+.pc{height:380px}.pc .vt{font-size:48px}.pcards{margin-top:44px}.team .stats{margin-top:32px}
+.price{max-width:860px;margin-top:44px}.price>div{padding:34px}.founding{max-width:860px}
+.faq{max-width:820px}
+@media (max-width:1000px){
+ .hero .l h1{font-size:30px}.t{font-size:21px}.fcta .t{font-size:26px}
+ .hero .ph{width:270px;margin:36px auto -150px}
+ section{padding:72px 0}.mband .card{padding:30px 22px 0}.scard{padding:28px 22px 0}
+ .mband .phones img{width:180px}.mband .phones .p2{left:110px}
+ .scard .im{height:300px}.scard .im img{width:220px;margin-left:-110px}
+ .slide .ph{width:230px;margin-left:-115px}.car{height:640px}
+ .wf .row{height:auto}.step{height:96px}.step.on{height:300px}.step h4{top:34px;bottom:auto}.pc{height:340px}
+}
 </style>
 </head>
 <body>
