@@ -446,6 +446,21 @@ section{padding:96px 0}.mband{padding:80px 0 40px}.proof{padding:64px 0 96px}.st
  .slide .ph{width:230px;margin-left:-115px}.car{height:640px}
  .wf .row{height:auto}.step{height:96px}.step.on{height:300px}.step h4{top:34px;bottom:auto}.pc{height:340px}
 }
+
+/* ===== Стекло как в приложении VOLYO (index.html, body.bgph .card) ===== */
+:root{--app-card:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.10),transparent 50%),radial-gradient(80% 60% at 100% 0%,rgba(196,164,255,.05),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01) 60%,rgba(0,0,0,.22)),rgba(12,10,22,.45);
+--app-card-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -20px 34px -20px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.35),0 8px 16px -6px rgba(0,0,0,.45),0 28px 56px -18px rgba(0,0,0,.7);
+--app-pill:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),rgba(12,10,22,.5)}
+.glass,.scard,.step,.calc .box,.tiles div,.co,.lead2 .row,.refuse .box,.founding,.price>div,.mband .card,.calc .card{background:var(--app-card);border:1px solid rgba(255,255,255,.07);border-top-color:rgba(255,255,255,.22);border-bottom-color:rgba(0,0,0,.45);box-shadow:var(--app-card-shadow);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
+.tiles div,.calc .box{background:radial-gradient(120% 100% at 0% 0%,rgba(255,255,255,.07),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.2)),rgba(8,7,14,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -14px 24px -16px rgba(0,0,0,.7)}
+.scard{background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.10),transparent 50%),radial-gradient(80% 60% at 100% 0%,rgba(196,164,255,.05),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01) 60%,rgba(0,0,0,.22)),rgba(11,10,18,.82);backdrop-filter:blur(28px) saturate(1.25);-webkit-backdrop-filter:blur(28px) saturate(1.25)}
+.price .full,.step.on{border-color:rgba(155,111,232,.45);border-top-color:rgba(196,164,255,.6);box-shadow:var(--app-card-shadow),0 0 40px rgba(155,111,232,.09)}
+.mband .card:before{display:none}
+.pill,.chip,.mq span,.lang,.car .arr{background:var(--app-pill);border:1px solid rgba(255,255,255,.10);border-top-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6)}
+.btn,.btn.ghost,.hero .acts .ghost{background:var(--app-pill);border:1px solid rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px -8px rgba(0,0,0,.7)}
+.btn:not(.ghost){border-color:rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.30);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),rgba(12,10,22,.5)}
+.lang button.on{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+nav.sc{background:rgba(8,8,13,.72)}
 </style>
 </head>
 <body>
